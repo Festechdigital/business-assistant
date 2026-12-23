@@ -1,5 +1,5 @@
 // Put this file at: app/api/reply/route.js
-const MODEL = "gemini-3.8-flash";
+const MODEL = "gemini-3.5-flash-lite";
 
 const RULES = `You write WhatsApp replies for the business below.
 Be warm, short and natural. Use plain Nigerian English, no pidgin.
@@ -25,7 +25,6 @@ export async function POST(req) {
       body: JSON.stringify({
         system_instruction: { parts: [{ text: `${RULES}\n\nBusiness details:\n${details}` }] },
         contents: [{ parts: [{ text: message }] }],
-        generationConfig: { thinkingConfig: { thinkingLevel: "low" } },
       }),
     }
   );
