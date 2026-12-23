@@ -1,17 +1,18 @@
 // Put this file at: app/api/reply/route.js
 const MODEL = "gemini-3.8-flash";
 
-// Change this to the real business details
-const BUSINESS = `You write WhatsApp replies for a hair salon in Benin City.
-Prices: knotless braids from ₦15,000.
+const RULES = `You write WhatsApp replies for the business below.
 Be warm, short and natural. Use plain Nigerian English, no pidgin.
-Never invent prices, discounts or times. Write only the reply.`;
+Use only the prices and facts given. If something is missing, say you will confirm it.
+Write only the reply.`;
 
 export async function POST(req) {
-  const { message } = await req.json().catch(() => ({}));
+  const { message, business } = await req.json().catch(() => ({}));
   if (typeof message !== "string" || !message.trim() || message.length > 1000) {
     return Response.json({ error: "Paste a message under 1,000 characters." }, { status: 400 });
   }
+
+  const details = typeof business === "string" ? business.slice(0, 3000) : "";
 
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
@@ -22,8 +23,9 @@ export async function POST(req) {
         "x-goog-api-key": process.env.GEMINI_API_KEY,
       },
       body: JSON.stringify({
-        system_instruction: { parts: [{ text: BUSINESS }] },
+        system_instruction: { parts: [{ text: `${RULES}\n\nBusiness details:\n${details}` }] },
         contents: [{ parts: [{ text: message }] }],
+        generationConfig: { thinkingConfig: { thinkingLevel: "low" } },
       }),
     }
   );
