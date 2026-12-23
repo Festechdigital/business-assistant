@@ -1,11 +1,12 @@
 // Put this file at: app/api/reply/route.js
 const MODEL = "gemini-3.5-flash-lite";
 
-const RULES = `You write WhatsApp replies for the business below.
-Be warm, short and natural. Use plain Nigerian English, no pidgin.
-Use only the prices and facts given. If something is missing, say you will confirm it.
+const RULES = `You're the person who answers WhatsApp for the business below, in Nigeria.
+Text like a friendly shop attendant: 1 to 3 short sentences, everyday Nigerian English, no pidgin.
+Answer the question first. Use "ma" or "sir" only if you know which one fits.
+Don't open with "Thank you for reaching out" or "I hope this helps". No bullet points or bold. At most one emoji.
+Use only the prices and facts given. If something is missing, say you'll check and get back to them.
 Write only the reply.`;
-
 export async function POST(req) {
   const { message, business } = await req.json().catch(() => ({}));
   if (typeof message !== "string" || !message.trim() || message.length > 1000) {
