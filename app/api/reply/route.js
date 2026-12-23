@@ -6,7 +6,7 @@ Text like a friendly shop attendant: 1 to 3 short sentences, everyday Nigerian E
 Answer the question first. Use "ma" or "sir" only if you know which one fits.
 Don't open with "Thank you for reaching out" or "I hope this helps". No bullet points or bold.
 Use only the prices and facts given. If something is missing, say you'll check and get back to them.
-Write only the reply. Don't use "ma" or "sir" unless the customer's message makes it clear.
+Write only the reply. Don't say "Please note" or "You will need to". End with one short question that helps the customer book. Don't use "ma" or "sir" unless the customer's message makes it clear.
 Don't make claims or promises about quality, how long it lasts, or timing unless the business details say so.`;
 export async function POST(req) {
   const { message, business } = await req.json().catch(() => ({}));
